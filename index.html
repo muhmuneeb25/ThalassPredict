@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThalassPredict | AI Screening Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .neon-border { border: 1px solid rgba(34, 211, 238, 0.3); }
+        .neon-shadow { box-shadow: 0 0 20px rgba(34, 211, 238, 0.15); }
+        .neon-glow:hover { box-shadow: 0 0 25px rgba(34, 211, 238, 0.4); }
+        .input-focus:focus { outline: none; border-color: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, 0.2); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-cyan-400 rounded-lg flex items-center justify-center shadow-lg shadow-cyan-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.675.337a4 4 0 01-2.58.344l-2.391-.478a2 2 0 00-1.022.547l-.382.382a2 2 0 000 2.828l.382.382a2 2 0 001.022.547l2.391.478a4 4 0 002.58-.344l.675-.337a6 6 0 013.86-.517l2.387.477a2 2 0 001.022.547l.382-.382a2 2 0 000-2.828l-.382-.382z" />
+                    </svg>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-slate-800">Thalass<span class="text-cyan-500">Predict</span></span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-slate-500">
+                <a href="#" class="hover:text-cyan-500 transition-colors">Screening</a>
+                <a href="#" class="hover:text-cyan-500 transition-colors">Analytics</a>
+                <a href="#" class="hover:text-cyan-500 transition-colors">Documentation</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 py-12">
+        <!-- Header -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">AI-Powered Thalassemia Screening</h1>
+            <p class="text-lg text-slate-500 max-w-2xl mx-auto font-light">Enter patient HPLC and CBC test values below. Our trained neural engine will provide a clinical-grade diagnosis prediction in seconds.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left: Input Form -->
+            <div class="lg:col-span-2 space-y-8">
+                <form id="predictionForm" class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200">
+                    
+                    <!-- Section: Patient Demographics -->
+                    <div class="mb-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="w-2 h-8 bg-cyan-400 rounded-full"></span>
+                            <h2 class="text-xl font-bold">Patient Profile</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-600 ml-1">Age (Years)</label>
+                                <input type="number" step="0.1" placeholder="e.g. 24.5" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 input-focus transition-all">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-600 ml-1">Gender</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 input-focus transition-all appearance-none">
+                                    <option>Female</option>
+                                    <option>Male</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-600 ml-1">Feeling Weak?</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 input-focus transition-all appearance-none">
+                                    <option>No</option>
+                                    <option>Yes</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-600 ml-1">Jaundice Symptoms?</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 input-focus transition-all appearance-none">
+                                    <option>No</option>
+                                    <option>Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: HPLC Markers -->
+                    <div class="mb-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="w-2 h-8 bg-purple-400 rounded-full"></span>
+                            <h2 class="text-xl font-bold">HPLC Markers <span class="text-sm font-normal text-slate-400 ml-2">(Hemoglobin Electrophoresis)</span></h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">HbA0 %</label>
+                                <input type="number" step="0.01" value="86.2" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 input-focus transition-all">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-cyan-600 uppercase tracking-wider ml-1">HbA2 % (Critical)</label>
+                                <input type="number" step="0.01" placeholder="e.g. 2.9" class="w-full px-4 py-3 rounded-xl border-cyan-100 bg-cyan-50/30 border input-focus transition-all font-semibold text-cyan-700">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">HbF %</label>
+                                <input type="number" step="0.01" value="0.3" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 input-focus transition-all">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">S-Window</label>
+                                <input type="number" step="0.01" value="0.0" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 input-focus transition-all">
+                            </div>
+                            <div class="space-y-2 md:col-span-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Unknown Fraction</label>
+                                <input type="number" step="0.01" value="0.0" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 input-focus transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: CBC Metrics -->
+                    <div class="mb-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="w-2 h-8 bg-indigo-400 rounded-full"></span>
+                            <h2 class="text-xl font-bold">CBC Metrics <span class="text-sm font-normal text-slate-400 ml-2">(Blood Count)</span></h2>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase ml-1">RBC</label>
+                                <input type="number" step="0.01" placeholder="4.81" class="w-full px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200 input-focus text-sm">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase ml-1">HB</label>
+                                <input type="number" step="0.01" placeholder="13.2" class="w-full px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200 input-focus text-sm">
+                            </div>
+                            <div class="space-y-2 border-l-2 border-indigo-100 pl-4">
+                                <label class="text-xs font-bold text-indigo-600 uppercase ml-1">MCV</label>
+                                <input type="number" step="0.1" placeholder="86.7" class="w-full px-3 py-2.5 rounded-lg border-indigo-100 bg-indigo-50/30 border input-focus text-sm">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-indigo-600 uppercase ml-1">MCH</label>
+                                <input type="number" step="0.1" placeholder="28.8" class="w-full px-3 py-2.5 rounded-lg border-indigo-100 bg-indigo-50/30 border input-focus text-sm">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase ml-1">MCHC</label>
+                                <input type="number" step="0.1" placeholder="33.0" class="w-full px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200 input-focus text-sm">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase ml-1">RDWcv</label>
+                                <input type="number" step="0.1" placeholder="13.8" class="w-full px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-200 input-focus text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="simulatePredict()" class="w-full py-4 bg-cyan-400 hover:bg-cyan-500 text-white font-bold text-lg rounded-2xl transition-all shadow-lg shadow-cyan-200 neon-glow flex items-center justify-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                        Analyze & Predict
+                    </button>
+
+                </form>
+            </div>
+
+            <!-- Right: Results Card -->
+            <div class="lg:col-span-1">
+                <div id="resultsCard" class="bg-slate-900 rounded-3xl p-8 sticky top-24 text-white shadow-2xl overflow-hidden min-h-[400px] flex flex-col items-center justify-center text-center">
+                    
+                    <!-- Decorative Neon Ring -->
+                    <div class="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 bg-cyan-400/20 blur-[80px] rounded-full"></div>
+                    <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 bg-purple-400/20 blur-[80px] rounded-full"></div>
+
+                    <div id="placeholderView" class="relative z-10">
+                        <div class="w-20 h-20 bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-slate-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Awaiting Data</h3>
+                        <p class="text-slate-400 text-sm font-light px-4">Fill in the patient's lab metrics and click "Analyze" to see the AI diagnosis.</p>
+                    </div>
+
+                    <!-- Loading View (Hidden) -->
+                    <div id="loadingView" class="hidden relative z-10">
+                        <div class="w-16 h-16 border-4 border-cyan-400/20 border-t-cyan-400 rounded-full animate-spin mx-auto mb-6"></div>
+                        <h3 class="text-xl font-bold mb-2">Analyzing Markers</h3>
+                        <p class="text-slate-400 text-sm font-light">Cross-referencing with neural dataset...</p>
+                    </div>
+
+                    <!-- Success View (Hidden) -->
+                    <div id="resultView" class="hidden relative z-10 w-full">
+                        <div class="inline-block px-4 py-1 bg-cyan-500/10 text-cyan-400 rounded-full text-xs font-bold tracking-widest uppercase mb-6 border border-cyan-500/20">Prediction Complete</div>
+                        <div class="mb-8">
+                            <span class="text-slate-400 text-sm uppercase tracking-widest">Diagnosis</span>
+                            <h4 id="predictionText" class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 mt-2">Normal</h4>
+                        </div>
+                        
+                        <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/50 mb-8">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-slate-400 text-xs uppercase font-bold tracking-tighter">AI Confidence</span>
+                                <span id="confidenceText" class="text-cyan-400 font-mono text-xl">99.8%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                                <div id="confidenceBar" class="bg-gradient-to-r from-cyan-400 to-purple-400 h-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <button onclick="resetUI()" class="text-slate-500 hover:text-white transition-colors text-sm underline underline-offset-4 decoration-slate-700">Clear and New Entry</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function simulatePredict() {
+            const placeholder = document.getElementById('placeholderView');
+            const loading = document.getElementById('loadingView');
+            const result = document.getElementById('resultView');
+            const bar = document.getElementById('confidenceBar');
+
+            // Hide placeholder, show loading
+            placeholder.classList.add('hidden');
+            loading.classList.remove('hidden');
+            result.classList.add('hidden');
+
+            // Simulate server lag
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                result.classList.remove('hidden');
+                
+                // Animate bar
+                setTimeout(() => {
+                    bar.style.width = '98.5%';
+                }, 100);
+
+                // For preview, we show a sample result
+                document.getElementById('predictionText').innerText = "Beta Thalassaemia Carrier";
+                document.getElementById('confidenceText').innerText = "98.50%";
+            }, 1800);
+        }
+
+        function resetUI() {
+            document.getElementById('placeholderView').classList.remove('hidden');
+            document.getElementById('resultView').classList.add('hidden');
+            document.getElementById('confidenceBar').style.width = '0%';
+        }
+    </script>
+</body>
+</html>
